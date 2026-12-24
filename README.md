@@ -8,18 +8,18 @@ Needs Python 3.9+, numpy, pandas (pytest for the tests).
 
     cd score_check
     python example.py
-    python score_check.py example.csv --problems problems
+    python score_check.py example.csv --problems problems --compare mastery10
     python -m pytest
 
 `example.py` writes simulated students, so it runs without any download. For your own file, name the columns:
 
     python score_check.py data.csv --condition support --score score --finished done --experiment exp --cluster class --problems n_problems
 
-The tool splits the effect into a part from who stops and a part from scores, and warns when non-completers score above finishers. To test scoring code, pass a function to `check_rule`, as in `example.py`.
+The tool splits the effect into a part from who stops and a part from scores, and warns when non-completers score above finishers. With `--compare`, it also estimates the effect under a second score and the difference between the two effects, with its interval. The tool does not choose the estimand: that depends on the question of the experiment. To test scoring code, pass a function to `check_rule`, as in `example.py`.
 
 ## analysis: results in the paper
 
-Also needs scipy and statsmodels. Comments are in Indonesian; the first lines of each script show how to run it.
+Also needs scipy and statsmodels, and matplotlib for the figures. The results were produced with Python 3.13.18, numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, statsmodels 0.15.0, and matplotlib 3.11.2. Comments are in Indonesian; the first lines of each script show how to run it.
 
 | Script | Results |
 |---|---|
@@ -28,16 +28,17 @@ Also needs scipy and statsmodels. Comments are in Indonesian; the first lines of
 | galat_kelas_dan_keseimbangan.py | Table 1, class-level intervals for censoring |
 | beda_antaraturan.py | Tables 6 and I1, leave-one-out results, early stopping |
 | uji_asumsi_survival.py | Tables 7 and J1 |
-| dekomposisi_dan_posttest.py | Split of the effect and first answer (4.4), Tables 8 and E1 |
+| dekomposisi_dan_posttest.py | Split of the effect and first answer (4.4, Table 8), Tables 9 and E1 |
 | simulasi_aturan_skor.py | Figure 3 |
 | simulasi_kepekaan.py | Table D1, extra leaving by first answer (4.5) |
 | kepekaan_batas_dan_eksperimen.py | Split under other limits and share of finishers (4.4), differences between experiments (4.2), mastery and persistence (5.5) |
 | peta_bias.py | Figure 4 |
+| gambar.py | Draws Figures 1 to 4 from the files in `results`; needs no student data |
 | pemeriksaan_tambahan.py | Repeated students and class sizes (3.4, 4.2, Appendix I), pooled intervals in Table 4, interval for the 61% (printed), Lee bounds (Table E1), formula (3) with an unrecorded trait or leaving after wrong answers (4.5, Appendix D) |
 | tuntas_dan_cox.py, cox_gabungan_5000.py | Completion against runs of correct answers in the logs (3.1, 4.2), Cox errors with repeated students (4.2) |
 | posttest_dan_gambar2.py | Repeated students in the posttest experiments (4.6), intervals in Figure 2 |
 
-`results` holds the output files, which contain group-level numbers only.
+`results` holds the output files, which contain group-level numbers only. The simulated students are not stored, because the scripts generate them again from fixed seeds.
 
 ## analysis_2016: planned test on earlier experiments (4.7)
 
@@ -45,7 +46,7 @@ Download `ThisOne.csv` from https://sites.google.com/site/las2016data/data/thiso
 
 | Script | Results |
 |---|---|
-| uji_ulang_selent.py ThisOne.csv out --unblind | Table 9, Tables F1 and G1, nine rules in each experiment |
+| uji_ulang_selent.py ThisOne.csv out --unblind | Table 10, Tables F1 and G1, nine rules in each experiment |
 | daya_uji.py ThisOne.csv out.csv | Power (3.7) |
 | eksploratif_rata_rata.py ThisOne.csv out.csv | Exploratory test of the mean, written after the results |
 

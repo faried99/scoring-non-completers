@@ -10,7 +10,7 @@ rng = np.random.default_rng(5)
 parts = []
 for t in (0, 1):
     x, d = simulate_students(1500, 0.6 * t, rng)
-    parts.append(pd.DataFrame({"condition": t, "problems": x, "finished": d.astype(int), "score": -np.log(x)}))
+    parts.append(pd.DataFrame({"condition": t, "problems": x, "finished": d.astype(int), "score": -np.log(x), "mastery10": (d & (x <= 10)).astype(int)}))
 pd.concat(parts).to_csv("example.csv", index=False)
 
 RULES = {"minus log of problems seen": lambda x, d: -np.log(x),

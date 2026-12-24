@@ -47,6 +47,18 @@ def test_zero_score_goes_the_other_way():
     assert check_data(d, "condition", "score", "finished", boot=200)["from_who_stops_high"] < 0
 
 
+def test_difference_between_two_scores():
+    d = fake()
+    d["count"], d["m10"] = -np.log(d.x), ((d.finished == 1) & (d.x <= 10)).astype(int)
+    a = check_data(d, "condition", "count", "finished", boot=200, compare="m10")
+    b = check_data(d, "condition", "m10", "finished", boot=200)
+    assert a["effect_compare"] == pytest.approx(b["effect"])
+    assert a["difference"] == pytest.approx(a["effect"] - b["effect"])
+    assert a["difference_low"] > 0
+    same = check_data(d, "condition", "count", "finished", boot=50, compare="count")
+    assert same["difference_low"] == same["difference_high"] == 0
+
+
 def test_rules_on_simulated_students():
     count = check_rule(lambda x, d: -np.log(x), n=1500, runs=200)
     finishers = check_rule(lambda x, d: np.where(d, -np.log(x), np.nan), n=1500, runs=200)

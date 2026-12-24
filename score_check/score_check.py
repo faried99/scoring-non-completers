@@ -6,9 +6,10 @@ Two checks:
 
 Command line:
   python score_check.py data.csv --condition condition --score score --finished finished
-      [--experiment experiment] [--cluster class] [--problems problems]
+      [--experiment experiment] [--cluster class] [--problems problems] [--compare score2]
 condition is 0 or 1, finished is 0 or 1, score has no missing values.
 With --problems (number of problems seen), participants who stopped before the third problem form their own group.
+With --compare (a second score for the same participants), the difference between the two effects is estimated directly.
 """
 import argparse
 import numpy as np
@@ -43,34 +44,51 @@ def split_effect(experiment, condition, score, group, weight=None):
     return float(v @ (who + within)), float(v @ who), float(v @ within)
 
 
-def check_data(data, condition, score, finished, experiment=None, cluster=None, problems=None, early=3, boot=1000, seed=1):
-    """Return a dict with completion by condition and the split of the effect, in SD units."""
+def check_data(data, condition, score, finished, experiment=None, cluster=None, problems=None, early=3, boot=1000, seed=1, compare=None):
+    """Return a dict with completion by condition and the split of the effect, in SD units.
+
+    compare: column with a second score; adds its effect and the difference (score minus compare).
+    """
     d = data.reset_index(drop=True)
-    if d[[condition, score, finished]].isna().any().any():
-        raise ValueError("condition, score and finished must not have missing values")
+    if d[[condition, score, finished] + ([compare] if compare else [])].isna().any().any():
+        raise ValueError("condition, finished and the scores must not have missing values")
     for c in (condition, finished):
         if not set(d[c].unique()) <= {0, 1}:
             raise ValueError(f"{c} must be 0 or 1")
     if d[condition].nunique() < 2:
         raise ValueError("both conditions are needed")
     e = d[experiment] if experiment else pd.Series(0, d.index)
-    g = d[score].groupby(e)
-    y = (d[score] - g.transform("mean")) / g.transform("std")
-    if y.isna().any():
-        raise ValueError("an experiment has a constant score")
+
+    def standardize(column):
+        g = d[column].groupby(e)
+        z = (d[column] - g.transform("mean")) / g.transform("std")
+        if z.isna().any():
+            raise ValueError("an experiment has a constant score")
+        return z
+
+    y = standardize(score)
     t, f = d[condition].astype(int), d[finished].astype(int)
     stage = np.where(f == 1, 2, np.where(d[problems] < early, 0, 1)) if problems else f.to_numpy()
     c = pd.factorize(d[cluster])[0] if cluster else np.arange(len(d))
     rng, C = np.random.default_rng(seed), c.max() + 1
-    est = split_effect(e, t, y, stage)
-    b = np.array([split_effect(e, t, y, stage, np.bincount(rng.integers(0, C, C), minlength=C)[c]) for _ in range(boot)])
+    y2 = standardize(compare) if compare else None
+
+    def estimates(w=None):
+        r = split_effect(e, t, y, stage, w)
+        if compare:
+            other = split_effect(e, t, y2, stage, w)[0]
+            r += (other, r[0] - other)
+        return r
+
+    est = estimates()
+    b = np.array([estimates(np.bincount(rng.integers(0, C, C), minlength=C)[c]) for _ in range(boot)])
     lo, hi = np.percentile(b, [2.5, 97.5], axis=0)
     out = {"finished_0": f[t == 0].mean(), "finished_1": f[t == 1].mean(),
            "mean_score_finished": y[f == 1].mean(), "mean_score_not_finished": y[f == 0].mean(),
            "stopped_above_best_finisher": float((y[f == 0] > y[f == 1].groupby(e[f == 1]).max().reindex(e[f == 0]).values).mean()) if (f == 0).any() else 0.0}
     if problems:
         out["early_0"], out["early_1"] = (stage[t == 0] == 0).mean(), (stage[t == 1] == 0).mean()
-    for i, k in enumerate(("effect", "from_who_stops", "from_scores")):
+    for i, k in enumerate(("effect", "from_who_stops", "from_scores", "effect_compare", "difference")[:len(est)]):
         out[k], out[k + "_low"], out[k + "_high"] = est[i], lo[i], hi[i]
     return out
 
@@ -114,8 +132,9 @@ def main():
     p.add_argument("--experiment")
     p.add_argument("--cluster")
     p.add_argument("--problems")
+    p.add_argument("--compare")
     a = p.parse_args()
-    r = check_data(pd.read_csv(a.csv), a.condition, a.score, a.finished, a.experiment, a.cluster, a.problems)
+    r = check_data(pd.read_csv(a.csv), a.condition, a.score, a.finished, a.experiment, a.cluster, a.problems, compare=a.compare)
     ci = lambda k: f"{r[k]:.3f} (95% CI {r[k + '_low']:.3f} to {r[k + '_high']:.3f})"
     print(f"Finished: {100 * r['finished_0']:.1f}% in condition 0, {100 * r['finished_1']:.1f}% in condition 1")
     if a.problems:
@@ -124,6 +143,9 @@ def main():
     print("Effect:", ci("effect"))
     print("  from who stops, and when:" if a.problems else "  from who finishes:", ci("from_who_stops"))
     print("  from scores inside the groups:", ci("from_scores"))
+    if a.compare:
+        print(f"Effect under {a.compare}:", ci("effect_compare"))
+        print("Difference between the two effects:", ci("difference"))
     if r["mean_score_not_finished"] > r["mean_score_finished"]:
         print("WARNING: participants who did not finish score higher on average than those who did.")
     if r["stopped_above_best_finisher"] > 0:
