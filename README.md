@@ -30,9 +30,10 @@ Also needs scipy and statsmodels. Comments are in Indonesian; the first lines of
 | uji_asumsi_survival.py | Tables 7 and J1 |
 | dekomposisi_dan_posttest.py | Split of the effect and first answer (4.4), Tables 8 and E1 |
 | simulasi_aturan_skor.py | Figure 3 |
-| simulasi_kepekaan.py | Table D1 |
+| simulasi_kepekaan.py | Table D1, extra leaving by first answer (4.5) |
+| kepekaan_batas_dan_eksperimen.py | Split under other limits and share of finishers (4.4), differences between experiments (4.2), mastery and persistence (5.5) |
 | peta_bias.py | Figure 4 |
-| pemeriksaan_tambahan.py | Repeated students and class sizes (3.4, 4.2, Appendix I), pooled intervals in Table 4, interval for the 61% (printed), Lee bounds (Table E1), formula (3) with an unrecorded trait (4.5, Appendix D) |
+| pemeriksaan_tambahan.py | Repeated students and class sizes (3.4, 4.2, Appendix I), pooled intervals in Table 4, interval for the 61% (printed), Lee bounds (Table E1), formula (3) with an unrecorded trait or leaving after wrong answers (4.5, Appendix D) |
 | tuntas_dan_cox.py, cox_gabungan_5000.py | Completion against runs of correct answers in the logs (3.1, 4.2), Cox errors with repeated students (4.2) |
 | posttest_dan_gambar2.py | Repeated students in the posttest experiments (4.6), intervals in Figure 2 |
 

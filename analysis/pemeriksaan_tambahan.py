@@ -8,6 +8,7 @@ import numpy as np, pandas as pd, statsmodels.formula.api as smf
 from statsmodels.stats.multitest import multipletests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import simulasi_aturan_skor as S
+from simulasi_kepekaan import SALAH
 
 src, out = Path(sys.argv[1]), Path(sys.argv[2])
 KEY = ["experiment_id", "student_id"]
@@ -119,18 +120,18 @@ for k, q in t.groupby("independent_measure_pair"):
     rows.append((k, len(q), *lee(q), np.nanpercentile(b[:, 0], 2.5), np.nanpercentile(b[:, 1], 97.5)))
 pd.DataFrame(rows, columns="perbandingan n lee_bawah lee_atas ik_bawah ik_atas".split()).to_csv(out / "lee_posttest.csv", index=False)
 
-# 5. Rumus (3) bila ada sifat siswa yang tidak tercatat (u kali kekuatan kemampuan awal)
+# 5. Rumus (3) bila ada sifat siswa yang tidak tercatat (u kali kekuatan kemampuan awal), atau bila tambahan berhenti hanya setelah jawaban salah
 rows, N = [], 400_000
-for u in (0, 1, 2):
+for u, salah in ((0, None), (1, None), (2, None), (0, SALAH)):
     X, F = [], []
     for T1 in (0, 1):
         xs, ds = [], []
         for k in range(4):
             r = np.random.default_rng([11, k]); K = r.standard_normal(N // 4) + u * r.standard_normal(N // 4)
-            a, b = S.simulate(N // 4, r, S.P, np.full(N // 4, T1), K, 0.0, 1.0); xs.append(a); ds.append(b)
+            a, b = S.simulate(N // 4, r, S.P, np.full(N // 4, T1), K, 0.0, 1.0, salah); xs.append(a); ds.append(b)
         X.append(np.concatenate(xs)); F.append(np.concatenate(ds))
     x, f = np.concatenate(X), np.concatenate(F); dini = ~f & (x < 3); naik = dini[N:].mean() - dini[:N].mean()
     for nm, y in (("Released score", -np.log(x)), ("Article text, 0", np.where(f, np.sqrt(3 / x), 0)), ("Mastery within 10", (f & (x <= 10)).astype(float))):
         y = (y - y.mean()) / y.std(); b = y[N:].mean() - y[:N].mean(); h = naik * (y[dini].mean() - y[~dini].mean())
-        rows.append((u, nm, 100 * naik, b, h, 100 * (h / b - 1)))
-pd.DataFrame(rows, columns="sifat_tak_tercatat aturan tambahan_dini efek taksiran selisih_persen".split()).to_csv(out / "rumus_sifat_tak_tercatat.csv", index=False)
+        rows.append((u, int(salah is not None), nm, 100 * naik, b, h, 100 * (h / b - 1)))
+pd.DataFrame(rows, columns="sifat_tak_tercatat hanya_setelah_salah aturan tambahan_dini efek taksiran selisih_persen".split()).to_csv(out / "rumus_sifat_tak_tercatat.csv", index=False)

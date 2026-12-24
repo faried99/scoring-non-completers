@@ -6,9 +6,11 @@ Tidak membaca data ASSISTments; parameter di P dicocokkan dengan persentase per 
 import sys, numpy as np
 MAXP = 60
 
-def simulate(n, rng, p, T, K, tau=0.0, stop=0.0):
+def simulate(n, rng, p, T, K, tau=0.0, stop=0.0, salah=None, awal=False):
     """Tiga jawaban benar berurutan = tuntas. tau: efek bantuan pada peluang benar (logit).
-    stop: 1 = bantuan menaikkan peluang berhenti (besarnya dari p), 0 = tidak."""
+    stop: 1 = bantuan menaikkan peluang berhenti (besarnya dari p), 0 = tidak.
+    salah: bila diisi, tambahan berhenti dini hanya terjadi setelah jawaban salah, sebesar salah kali d1.
+    awal: ikut mengembalikan apakah jawaban pertama benar."""
     a, b, g, s0, s1, sw, sk, spike, d1, d2, dk = p
     run = np.zeros(n, int); x = np.zeros(n, int); done = np.zeros(n, bool); act = np.ones(n, bool)
     u = rng.random((MAXP, n)); v = rng.random((MAXP, n))
@@ -17,9 +19,10 @@ def simulate(n, rng, p, T, K, tau=0.0, stop=0.0):
         run = np.where(c, run + 1, 0); x[act] = t
         done |= act & (run >= 3); act &= ~done
         early = t < 3
-        h = (s0 if early else s1) + sw*(~c) + sk*K + stop*T*((d1 + dk*K) if early else d2) + (spike if t == 10 else 0)
+        h = (s0 if early else s1) + sw*(~c) + sk*K + stop*T*(d2 if not early else d1 + dk*K if salah is None else salah*d1*(~c)) + (spike if t == 10 else 0)
         act &= ~(v[t-1] < 1 / (1 + np.exp(-h)))
         if not act.any(): break
+    if awal: return x, done, u[0] < 1 / (1 + np.exp(-(a + b*K + tau*T)))
     return x, done
 
 P = [0.35, 0.413, -0.004, -3.015, -3.316, 0.182, -0.299, 3.079, 0.508, -0.017, -0.019]
