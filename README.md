@@ -1,4 +1,4 @@
-# Code for "How Unfinished Assignments Are Scored Can Change Conclusions from Randomized Experiments in ASSISTments"
+# Code for "Scoring Rules for Non-Completers Can Change Conclusions from Randomized Online Tutoring Experiments"
 
 No student data are included, and the terms of the data do not allow redistribution. Download the files from https://osf.io/59shv/ and keep `processed_experiment_data.csv` and `59shv-osfstorage-archive.zip` in one folder. Some scripts also need `experiment_dataset_2021-09-23.zip`, which is inside that archive.
 
