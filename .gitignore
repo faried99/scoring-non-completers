@@ -1,0 +1,7 @@
+# Student data must be downloaded from the source
+*.zip
+processed_experiment_data.csv
+ThisOne.csv
+__pycache__/
+.pytest_cache/
+score_check/example.csv

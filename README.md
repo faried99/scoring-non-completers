@@ -1,0 +1,51 @@
+# Code for "Scoring Rules for Non-Completers Can Change Conclusions from Online Tutoring Experiments"
+
+No student data are included, and the terms of the data do not allow redistribution. Download the files from https://osf.io/59shv/ and keep `processed_experiment_data.csv` and `59shv-osfstorage-archive.zip` in one folder. Some scripts also need `experiment_dataset_2021-09-23.zip`, which is inside that archive.
+
+## score_check: test a scoring rule
+
+Needs Python 3.9+, numpy, pandas (pytest for the tests).
+
+    cd score_check
+    python example.py
+    python score_check.py example.csv --problems problems
+    python -m pytest
+
+`example.py` writes simulated students, so it runs without any download. For your own file, name the columns:
+
+    python score_check.py data.csv --condition support --score score --finished done --experiment exp --cluster class --problems n_problems
+
+The tool splits the effect into a part from who stops and a part from scores, and warns when non-completers score above finishers. To test scoring code, pass a function to `check_rule`, as in `example.py`.
+
+## analysis: results in the paper
+
+Also needs scipy and statsmodels. Comments are in Indonesian; the first lines of each script show how to run it.
+
+| Script | Results |
+|---|---|
+| uji_ketahanan.py, angka_deskriptif.py | Audit of the released score (4.1) |
+| banding_aturan_skor.py | Tables 4 and 5, Figure 1, Appendices A and B |
+| galat_kelas_dan_keseimbangan.py | Table 1, class-level intervals for censoring |
+| beda_antaraturan.py | Table 6, leave-one-out results, early stopping |
+| uji_asumsi_survival.py | Table 7 |
+| dekomposisi_dan_posttest.py | Split of the effect and first answer (4.4), Tables 8 and E1 |
+| simulasi_aturan_skor.py | Figure 3 |
+| simulasi_kepekaan.py | Table D1 |
+| peta_bias.py | Figure 4 |
+| pemeriksaan_tambahan.py | Repeated students and class sizes (3.4, 4.2), pooled intervals in Table 4, interval for the 61% (printed), Lee bounds (Table E1), formula (3) with an unrecorded trait (4.5) |
+| tuntas_dan_cox.py, cox_gabungan_5000.py | Completion against runs of correct answers in the logs (3.1, 4.2), Cox errors with repeated students (4.2) |
+| posttest_dan_gambar2.py | Repeated students in the posttest experiments (4.6), intervals in Figure 2 |
+
+`results` holds the output files, which contain group-level numbers only.
+
+## analysis_2016: planned test on earlier experiments (4.7)
+
+Download `ThisOne.csv` from https://sites.google.com/site/las2016data/data/thison. The page states no license, so the file is not included. The plan and the code were written before outcomes were compared between conditions, but they were not registered. The comments and messages of the code were edited afterward; the analysis was not changed.
+
+| Script | Results |
+|---|---|
+| uji_ulang_selent.py ThisOne.csv out --unblind | Table 9, Tables F1 and G1, nine rules in each experiment |
+| daya_uji.py ThisOne.csv out.csv | Power (3.7) |
+| eksploratif_rata_rata.py ThisOne.csv out.csv | Exploratory test of the mean, written after the results |
+
+The output is in `results_2016`.

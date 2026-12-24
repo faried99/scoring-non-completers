@@ -1,0 +1,42 @@
+angka,nilai
+semua: baris siswa-eksperimen unik,50752.0
+semua: siswa unik,30408.0
+semua: eksperimen,50.0
+semua: perbandingan,26.0
+PTM: eksperimen,21.0
+PTM: siswa-eksperimen,19986.0
+PTM: perbandingan yang memuatnya,15.0
+PTM: tidak selesai,5146.0
+"PTM: tidak selesai, persen",25.748023616531572
+PTM: berhenti sebelum soal ke-3,2333.0
+"PTM: korelasi skor CSV dengan -ln(x), minimum",0.9999999999999974
+PTM: berhenti sebelum soal ke-3 dan skornya di atas siswa tuntas terbaik,2307.0
+gabungan: siswa,3652.0
+gabungan: eksperimen,8.0
+gabungan: kontrol,1082.0
+gabungan: bantuan,2570.0
+gabungan: tanpa kemampuan awal,143.0
+"gabungan: persen selesai, kondisi 0",61.090573012939
+"gabungan: persen selesai, kondisi 1",56.84824902723735
+"keluar dini persen, kondisi 0",10.628465804066543
+"keluar dini persen, kondisi 1",17.15953307392996
+"keluar dini persen (punya kemampuan awal), kondisi 0",10.028929604628736
+"keluar dini persen (punya kemampuan awal), kondisi 1",16.707119741100325
+"keluar dini persen, rendah, kondisi 0 (n=317)",13.564668769716087
+"keluar dini persen, rendah, kondisi 1 (n=853)",23.446658851113718
+"keluar dini persen, tengah, kondisi 0 (n=365)",8.493150684931507
+"keluar dini persen, tengah, kondisi 1 (n=804)",14.800995024875622
+"keluar dini persen, tinggi, kondisi 0 (n=355)",8.450704225352112
+"keluar dini persen, tinggi, kondisi 1 (n=815)",11.533742331288343
+"Cohen d Video Scaffolding, CSV (n=1033)",0.2845033955318858
+"Cohen d Video Scaffolding, Tabel 5 (n=1033)",0.045394129869567264
+"Cohen d Example, CSV (n=765)",0.2326001065798699
+"Cohen d Example, Tabel 5 (n=765)",-0.12159195034071062
+"Cohen d Video Example, CSV (n=366)",0.25229575794953685
+"Cohen d Video Example, Tabel 5 (n=366)",-0.1485348471207087
+"Cohen d Scaffolding, CSV (n=2010)",0.16563335028139203
+"Cohen d Scaffolding, Tabel 5 (n=2010)",-0.06400176766538788
+"Cohen d Hint, CSV (n=1192)",0.15428348706458433
+"Cohen d Hint, Tabel 5 (n=1192)",-0.023202541198669765
+"Cohen d Explanation, CSV (n=85)",-0.11485803618752169
+"Cohen d Explanation, Tabel 5 (n=85)",-0.46539484738713577
