@@ -9,6 +9,7 @@ Command line:
       [--experiment experiment] [--cluster class] [--problems problems] [--compare score2]
 condition is 0 or 1, finished is 0 or 1, score has no missing values.
 With --problems (number of problems seen), participants who stopped before the third problem form their own group.
+Use it when the score depends on the number of problems: finished or not finished alone can hide most of the part from stopping.
 With --compare (a second score for the same participants), the difference between the two effects is estimated directly.
 """
 import argparse
@@ -88,6 +89,7 @@ def check_data(data, condition, score, finished, experiment=None, cluster=None, 
            "stopped_above_best_finisher": float((y[f == 0] > y[f == 1].groupby(e[f == 1]).max().reindex(e[f == 0]).values).mean()) if (f == 0).any() else 0.0}
     if problems:
         out["early_0"], out["early_1"] = (stage[t == 0] == 0).mean(), (stage[t == 1] == 0).mean()
+    out["stopped_scores_vary"] = bool((y[f == 0].groupby(e[f == 0]).nunique() > 1).any())
     for i, k in enumerate(("effect", "from_who_stops", "from_scores", "effect_compare", "difference")[:len(est)]):
         out[k], out[k + "_low"], out[k + "_high"] = est[i], lo[i], hi[i]
     return out
@@ -146,6 +148,8 @@ def main():
     if a.compare:
         print(f"Effect under {a.compare}:", ci("effect_compare"))
         print("Difference between the two effects:", ci("difference"))
+    if r["stopped_scores_vary"] and not a.problems:
+        print("WARNING: scores differ among participants who did not finish, so this split can hide a part from when they stopped. Use --problems.")
     if r["mean_score_not_finished"] > r["mean_score_finished"]:
         print("WARNING: participants who did not finish score higher on average than those who did.")
     if r["stopped_above_best_finisher"] > 0:

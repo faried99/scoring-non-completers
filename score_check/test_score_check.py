@@ -70,3 +70,10 @@ def test_bad_input_is_refused():
     d = pd.DataFrame({"condition": [0, 1, 1], "score": [1., None, 2.], "finished": [1, 0, 1]})
     with pytest.raises(ValueError):
         check_data(d, "condition", "score", "finished")
+
+
+def test_varying_scores_of_stoppers_are_reported():
+    d = fake()
+    d["count"], d["m10"] = -np.log(d.x), ((d.finished == 1) & (d.x <= 10)).astype(int)
+    assert check_data(d, "condition", "count", "finished", boot=20)["stopped_scores_vary"]
+    assert not check_data(d, "condition", "m10", "finished", boot=20)["stopped_scores_vary"]

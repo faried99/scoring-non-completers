@@ -15,7 +15,7 @@ Needs Python 3.9+, numpy, pandas (pytest for the tests).
 
     python score_check.py data.csv --condition support --score score --finished done --experiment exp --cluster class --problems n_problems
 
-The tool splits the effect into a part from who stops and a part from scores, and warns when non-completers score above finishers. With `--compare`, it also estimates the effect under a second score and the difference between the two effects, with its interval. The tool does not choose the estimand: that depends on the question of the experiment. To test scoring code, pass a function to `check_rule`, as in `example.py`.
+The tool splits the effect into a part from who stops and a part from scores, and warns when non-completers score above finishers. It also warns when their scores differ and `--problems` is missing, because the split can then hide the part from when they stopped. With `--compare`, it also estimates the effect under a second score and the difference between the two effects, with its interval. The tool does not choose the estimand: that depends on the question of the experiment. To test scoring code, pass a function to `check_rule`, as in `example.py`.
 
 ## analysis: results in the paper
 
@@ -31,10 +31,11 @@ Also needs scipy and statsmodels, and matplotlib for the figures. The results we
 | dekomposisi_dan_posttest.py | Split of the effect and first answer (4.4, Table 8), Tables 9 and E1 |
 | simulasi_aturan_skor.py | Figure 3 |
 | simulasi_kepekaan.py | Table D1, extra leaving by first answer (4.5) |
-| kepekaan_batas_dan_eksperimen.py | Split under other limits and share of finishers (4.4), differences between experiments (4.2), mastery and persistence (5.5) |
+| kepekaan_batas_dan_eksperimen.py | Split under other limits and share of finishers (4.4), differences between experiments (4.2), estimates for each pooled experiment (Table O1), mastery and persistence (5.5) |
 | peta_bias.py | Figure 4 |
 | simulasi_kelas.py | Simulation with students in classes, formula (3) in single data sets (4.5, Tables M1 and M2) |
 | selisih_cox_heterogenitas.py | All 42 differences (Table K1), competing risks and the 389 students (4.4, Table L1), I² and prediction interval (4.2), missing prior knowledge (Appendix I) |
+| waktu_dan_semua_perbandingan.py | Nine rules for all 15 comparisons (4.2, Table N1) and stopping by active time (4.4, Table P1); takes about 10 minutes with 4 processes |
 | gambar.py | Draws Figures 1 to 4 from the files in `results`; needs no student data |
 | pemeriksaan_tambahan.py | Repeated students and class sizes (3.4, 4.2, Appendix I), pooled intervals in Table 4, interval for the 61% (printed), Lee bounds (Table E1), formula (3) with an unrecorded trait or leaving after wrong answers (4.5, Appendix D) |
 | tuntas_dan_cox.py, cox_gabungan_5000.py | Completion against runs of correct answers in the logs (3.1, 4.2), Cox errors with repeated students (4.2) |
