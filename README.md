@@ -26,13 +26,13 @@ Also needs scipy and statsmodels. Comments are in Indonesian; the first lines of
 | uji_ketahanan.py, angka_deskriptif.py | Audit of the released score (4.1) |
 | banding_aturan_skor.py | Tables 4 and 5, Figure 1, Appendices A and B |
 | galat_kelas_dan_keseimbangan.py | Table 1, class-level intervals for censoring |
-| beda_antaraturan.py | Table 6, leave-one-out results, early stopping |
-| uji_asumsi_survival.py | Table 7 |
+| beda_antaraturan.py | Tables 6 and I1, leave-one-out results, early stopping |
+| uji_asumsi_survival.py | Tables 7 and J1 |
 | dekomposisi_dan_posttest.py | Split of the effect and first answer (4.4), Tables 8 and E1 |
 | simulasi_aturan_skor.py | Figure 3 |
 | simulasi_kepekaan.py | Table D1 |
 | peta_bias.py | Figure 4 |
-| pemeriksaan_tambahan.py | Repeated students and class sizes (3.4, 4.2), pooled intervals in Table 4, interval for the 61% (printed), Lee bounds (Table E1), formula (3) with an unrecorded trait (4.5) |
+| pemeriksaan_tambahan.py | Repeated students and class sizes (3.4, 4.2, Appendix I), pooled intervals in Table 4, interval for the 61% (printed), Lee bounds (Table E1), formula (3) with an unrecorded trait (4.5, Appendix D) |
 | tuntas_dan_cox.py, cox_gabungan_5000.py | Completion against runs of correct answers in the logs (3.1, 4.2), Cox errors with repeated students (4.2) |
 | posttest_dan_gambar2.py | Repeated students in the posttest experiments (4.6), intervals in Figure 2 |
 
