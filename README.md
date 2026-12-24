@@ -24,32 +24,33 @@ Also needs scipy and statsmodels, and matplotlib for the figures. The results we
 | Script | Results |
 |---|---|
 | uji_ketahanan.py, angka_deskriptif.py | Audit of the released score (4.1) |
-| banding_aturan_skor.py | Tables 4 and 5, Figure 1, Appendices A and B |
-| galat_kelas_dan_keseimbangan.py | Table 1, class-level intervals for censoring |
-| beda_antaraturan.py | Tables 6 and I1, leave-one-out results, early stopping |
-| uji_asumsi_survival.py | Tables 7 and J1 |
-| dekomposisi_dan_posttest.py | Split of the effect and first answer (4.4, Table 8), Tables 9 and E1 |
+| banding_aturan_skor.py | Tables 5 and 6, Figure 1, Appendices A.1 and A.2 |
+| galat_kelas_dan_keseimbangan.py | Table 2, completion in Table 8, class-level intervals for censoring |
+| beda_antaraturan.py | Tables 7 and B1, leave-one-out results, early stopping |
+| uji_asumsi_survival.py | Tables 8 and B3 |
+| dekomposisi_dan_posttest.py | Split of the effect and first answer (4.3, Table 9), Tables 10 and D1 |
 | simulasi_aturan_skor.py | Figure 3 |
-| simulasi_kepekaan.py | Table D1, extra leaving by first answer (4.5) |
-| kepekaan_batas_dan_eksperimen.py | Split under other limits and share of finishers (4.4), differences between experiments (4.2), estimates for each pooled experiment (Table O1), mastery and persistence (5.5) |
+| simulasi_kepekaan.py | Table C2, extra leaving by first answer (4.4) |
+| kepekaan_batas_dan_eksperimen.py | Split under other limits and share of finishers (4.3), differences between experiments (4.2), estimates for each pooled experiment (Table A5), mastery and persistence (4.2) |
 | peta_bias.py | Figure 4 |
-| simulasi_kelas.py | Simulation with students in classes, formula (3) in single data sets (4.5, Tables M1 and M2) |
-| selisih_cox_heterogenitas.py | All 42 differences (Table K1), competing risks and the 389 students (4.4, Table L1), I² and prediction interval (4.2), missing prior knowledge (Appendix I) |
-| waktu_dan_semua_perbandingan.py | Nine rules for all 15 comparisons (4.2, Table N1) and stopping by active time (4.4, Table P1); takes about 10 minutes with 4 processes |
+| simulasi_kelas.py | Simulation with students in classes, formula (3) in single data sets (4.4, Tables C3 and C4) |
+| selisih_cox_heterogenitas.py | All 42 differences (Table A3), competing risks and the 389 students (4.3, Table B4), I² and prediction interval (4.2), missing prior knowledge (Appendix B.1) |
+| waktu_dan_semua_perbandingan.py | Nine rules for all 15 comparisons (4.2, Table A4) and stopping by active time (4.3, Table B5); takes about 10 minutes with 4 processes |
 | gambar.py | Draws Figures 1 to 4 from the files in `results`; needs no student data |
-| pemeriksaan_tambahan.py | Repeated students and class sizes (3.4, 4.2, Appendix I), pooled intervals in Table 4, interval for the 61% (printed), Lee bounds (Table E1), formula (3) with an unrecorded trait or leaving after wrong answers (4.5, Appendix D) |
+| pemeriksaan_tambahan.py | Repeated students and class sizes (3.4, 4.2, Appendix B.1), pooled intervals in Table 5, interval for the 61% (printed), Lee bounds (Table D1), formula (3) with an unrecorded trait or leaving after wrong answers (4.4, Appendix C.2) |
 | tuntas_dan_cox.py, cox_gabungan_5000.py | Completion against runs of correct answers in the logs (3.1, 4.2), Cox errors with repeated students (4.2) |
-| posttest_dan_gambar2.py | Repeated students in the posttest experiments (4.6), intervals in Figure 2 |
+| posttest_dan_gambar2.py | Repeated students in the posttest experiments (4.5), intervals in Figure 2 |
+| uraian_kemampuan_awal.py | Split of the effect within thirds of prior knowledge (4.3, Table B2), allocation and weight of each pooled experiment (Table A5), problems outside the condition in adaptive assignments (4.2) |
 
 `results` holds the output files, which contain group-level numbers only. The simulated students are not stored, because the scripts generate them again from fixed seeds.
 
-## analysis_2016: planned test on earlier experiments (4.7)
+## analysis_2016: planned test on earlier experiments (4.6)
 
 Download `ThisOne.csv` from https://sites.google.com/site/las2016data/data/thison. The page states no license, so the file is not included. The plan and the code were written before outcomes were compared between conditions, but they were not registered. The comments and messages of the code were edited afterward; the analysis was not changed.
 
 | Script | Results |
 |---|---|
-| uji_ulang_selent.py ThisOne.csv out --unblind | Table 10, Tables F1 and G1, nine rules in each experiment |
+| uji_ulang_selent.py ThisOne.csv out --unblind | Table 11, Tables D2 and D3, nine rules in each experiment |
 | daya_uji.py ThisOne.csv out.csv | Power (3.7) |
 | eksploratif_rata_rata.py ThisOne.csv out.csv | Exploratory test of the mean, written after the results |
 

@@ -1,0 +1,73 @@
+sumber,sepertiga,n,bagian,nilai,bawah,atas
+data,rendah,1170.0,efek,0.3739312150318216,0.23090594436123205,0.5230546209652484
+data,rendah,1170.0,susunan,0.23571877866795768,0.11228330110294764,0.3562399716599682
+data,rendah,1170.0,skor,0.13821243636386393,0.05056767221804464,0.22757225869626974
+data,rendah,1170.0,skor_selesai,0.035169366395404196,-0.02558000527706517,0.096644469634605
+data,rendah,1170.0,tambahan_dini,9.502578557627043,4.4441096683863615,14.51287631164394
+data,rendah,1170.0,jarak_dini,2.2706167914684174,2.191909882071996,2.3519079191093804
+data,tengah,1169.0,efek,0.12161886827460908,0.0011030185671697392,0.25227258444139633
+data,tengah,1169.0,susunan,0.12275205456351225,0.036381672386557866,0.2036445511945034
+data,tengah,1169.0,skor,-0.00113318628890317,-0.08625370477013238,0.09088500425292245
+data,tengah,1169.0,skor_selesai,-0.024237883887923056,-0.09395594438553162,0.04760410506495736
+data,tengah,1169.0,tambahan_dini,5.551814848499893,1.5137459503230168,9.386248307096169
+data,tengah,1169.0,jarak_dini,2.048914482319516,1.9531215115079301,2.1489188239836228
+data,tinggi,1170.0,efek,0.12348416709047443,0.015530484337150057,0.23084455852371544
+data,tinggi,1170.0,susunan,0.03690389895484798,-0.036142956567622044,0.11843320382552645
+data,tinggi,1170.0,skor,0.08658026813562644,0.0069199624375898385,0.1568133911352073
+data,tinggi,1170.0,skor_selesai,0.054457901982076805,-0.013246356588167882,0.11964634031259364
+data,tinggi,1170.0,tambahan_dini,2.114136154188588,-1.628064419178829,5.8741313644357955
+data,tinggi,1170.0,jarak_dini,1.8018461279741071,1.6880111212821973,1.9100000100342458
+data,rendah - tinggi,3509.0,efek,0.25044704794134715,0.06668688452185423,0.43415779068334787
+data,rendah - tinggi,3509.0,susunan,0.19881487971310968,0.046205661535912,0.34279684466772214
+data,rendah - tinggi,3509.0,skor,0.05163216822823749,-0.05777341896029923,0.17477898011669948
+data,rendah - tinggi,3509.0,skor_selesai,-0.01928853558667261,-0.10653804273330249,0.06777038244062991
+data,rendah - tinggi,3509.0,tambahan_dini,7.3884424034384555,0.807660314629011,13.999981205612317
+data,rendah - tinggi,3509.0,jarak_dini,0.4687706634943103,0.34250643802503045,0.5989533591795556
+"simulasi, hanya berhenti",rendah,,efek,0.1661885255711608,,
+"simulasi, hanya berhenti",rendah,,susunan,0.16616022353059692,,
+"simulasi, hanya berhenti",rendah,,skor,2.8302040563869986e-05,,
+"simulasi, hanya berhenti",rendah,,skor_selesai,0.0013212714319013946,,
+"simulasi, hanya berhenti",rendah,,tambahan_dini,7.463767263244184,,
+"simulasi, hanya berhenti",rendah,,jarak_dini,2.2072727117364344,,
+"simulasi, hanya berhenti",tengah,,efek,0.11884676402175802,,
+"simulasi, hanya berhenti",tengah,,susunan,0.12242481148347932,,
+"simulasi, hanya berhenti",tengah,,skor,-0.0035780474617213075,,
+"simulasi, hanya berhenti",tengah,,skor_selesai,-0.004443941239186905,,
+"simulasi, hanya berhenti",tengah,,tambahan_dini,5.987280031211056,,
+"simulasi, hanya berhenti",tengah,,jarak_dini,2.012527556714652,,
+"simulasi, hanya berhenti",tinggi,,efek,0.08042798793792924,,
+"simulasi, hanya berhenti",tinggi,,susunan,0.07514133379592086,,
+"simulasi, hanya berhenti",tinggi,,skor,0.005286654142008382,,
+"simulasi, hanya berhenti",tinggi,,skor_selesai,0.005235189027381283,,
+"simulasi, hanya berhenti",tinggi,,tambahan_dini,4.127549172978941,,
+"simulasi, hanya berhenti",tinggi,,jarak_dini,1.7639094410569607,,
+"simulasi, hanya berhenti",rendah - tinggi,,efek,0.08576053763323155,,
+"simulasi, hanya berhenti",rendah - tinggi,,susunan,0.09101888973467606,,
+"simulasi, hanya berhenti",rendah - tinggi,,skor,-0.005258352101444512,,
+"simulasi, hanya berhenti",rendah - tinggi,,skor_selesai,-0.003913917595479889,,
+"simulasi, hanya berhenti",rendah - tinggi,,tambahan_dini,3.336218090265243,,
+"simulasi, hanya berhenti",rendah - tinggi,,jarak_dini,0.4433632706794737,,
+"simulasi, hanya setelah salah",rendah,,efek,0.20283291738310857,,
+"simulasi, hanya setelah salah",rendah,,susunan,0.19220850794506314,,
+"simulasi, hanya setelah salah",rendah,,skor,0.010624409438045435,,
+"simulasi, hanya setelah salah",rendah,,skor_selesai,0.012418359484618528,,
+"simulasi, hanya setelah salah",rendah,,tambahan_dini,8.609907642996701,,
+"simulasi, hanya setelah salah",rendah,,jarak_dini,2.197883896924205,,
+"simulasi, hanya setelah salah",tengah,,efek,0.13018595316632528,,
+"simulasi, hanya setelah salah",tengah,,susunan,0.12067636575744925,,
+"simulasi, hanya setelah salah",tengah,,skor,0.009509587408876032,,
+"simulasi, hanya setelah salah",tengah,,skor_selesai,0.0078078442321769395,,
+"simulasi, hanya setelah salah",tengah,,tambahan_dini,5.844455104502797,,
+"simulasi, hanya setelah salah",tengah,,jarak_dini,2.0081977795549872,,
+"simulasi, hanya setelah salah",tinggi,,efek,0.07684306342038565,,
+"simulasi, hanya setelah salah",tinggi,,susunan,0.06324460658821435,,
+"simulasi, hanya setelah salah",tinggi,,skor,0.0135984568321713,,
+"simulasi, hanya setelah salah",tinggi,,skor_selesai,0.01413043352202331,,
+"simulasi, hanya setelah salah",tinggi,,tambahan_dini,3.4103913982685046,,
+"simulasi, hanya setelah salah",tinggi,,jarak_dini,1.7573464986318053,,
+"simulasi, hanya setelah salah",rendah - tinggi,,efek,0.12598985396272294,,
+"simulasi, hanya setelah salah",rendah - tinggi,,susunan,0.1289639013568488,,
+"simulasi, hanya setelah salah",rendah - tinggi,,skor,-0.002974047394125866,,
+"simulasi, hanya setelah salah",rendah - tinggi,,skor_selesai,-0.0017120740374047816,,
+"simulasi, hanya setelah salah",rendah - tinggi,,tambahan_dini,5.199516244728196,,
+"simulasi, hanya setelah salah",rendah - tinggi,,jarak_dini,0.4405373982923999,,

@@ -1,0 +1,89 @@
+independent_measure_pair,experiment_id,condition,n,luar_rerata,median_dihitung
+Answer Only vs. Example,PSAU6Y4,0,100,1.0,4.0
+Answer Only vs. Example,PSAU6Y4,1,77,1.0,4.0
+Answer Only vs. Example,PSAU85Y,0,119,1.8739495798319328,4.0
+Answer Only vs. Example,PSAU85Y,1,99,1.7878787878787878,3.0
+Answer Only vs. Example,PSAUK57,0,189,1.0,7.0
+Answer Only vs. Example,PSAUK57,1,181,1.0,6.0
+Answer Only vs. Explanation,PSAU7GZ,0,45,1.711111111111111,6.0
+Answer Only vs. Explanation,PSAU7GZ,1,40,1.5,6.5
+Answer Only vs. Hint,PSASRKH,0,103,1.0,7.0
+Answer Only vs. Hint,PSASRKH,1,130,1.0,5.0
+Answer Only vs. Hint,PSATNCQ,0,64,1.0,5.0
+Answer Only vs. Hint,PSATNCQ,1,66,1.0,5.0
+Answer Only vs. Hint,PSAU6Y4,0,100,1.0,4.0
+Answer Only vs. Hint,PSAU6Y4,1,94,1.0,4.0
+Answer Only vs. Hint,PSAU88D,0,125,1.768,4.0
+Answer Only vs. Hint,PSAU88D,1,136,1.661764705882353,4.0
+Answer Only vs. Hint,PSAUK57,0,189,1.0,7.0
+Answer Only vs. Hint,PSAUK57,1,185,1.0,6.0
+Answer Only vs. Scaffolding,PSASRKH,0,103,1.0,7.0
+Answer Only vs. Scaffolding,PSASRKH,1,139,1.0,4.0
+Answer Only vs. Scaffolding,PSATNB2,0,337,1.0,6.0
+Answer Only vs. Scaffolding,PSATNB2,1,348,1.0,5.0
+Answer Only vs. Scaffolding,PSATNCQ,0,64,1.0,5.0
+Answer Only vs. Scaffolding,PSATNCQ,1,58,1.0,5.0
+Answer Only vs. Scaffolding,PSAU7GZ,0,45,1.711111111111111,6.0
+Answer Only vs. Scaffolding,PSAU7GZ,1,44,1.4772727272727273,3.0
+Answer Only vs. Scaffolding,PSAU85Y,0,119,1.8739495798319328,4.0
+Answer Only vs. Scaffolding,PSAU85Y,1,110,1.6636363636363636,3.0
+Answer Only vs. Scaffolding,PSAU88D,0,125,1.768,4.0
+Answer Only vs. Scaffolding,PSAU88D,1,160,1.575,3.0
+Answer Only vs. Video Example,PSAUK57,0,189,1.0,7.0
+Answer Only vs. Video Example,PSAUK57,1,177,1.0,6.0
+Answer Only vs. Video Scaffolding,PSATNB2,0,337,1.0,6.0
+Answer Only vs. Video Scaffolding,PSATNB2,1,361,1.0,4.0
+Answer Only vs. Video Scaffolding,PSAU7GZ,0,45,1.711111111111111,6.0
+Answer Only vs. Video Scaffolding,PSAU7GZ,1,27,1.4814814814814814,7.0
+Answer Only vs. Video Scaffolding,PSAU88D,0,125,1.768,4.0
+Answer Only vs. Video Scaffolding,PSAU88D,1,138,1.7318840579710144,3.0
+Example vs. Video Example,PSAUK57,0,181,1.0,6.0
+Example vs. Video Example,PSAUK57,1,177,1.0,6.0
+Hint vs. Video Hint,PSATZEJ,0,521,1.0,3.0
+Hint vs. Video Hint,PSATZEJ,1,535,1.0,3.0
+No Choice vs. Choice,PSATZEJ,0,1056,1.0,3.0
+No Choice vs. Choice,PSATZEJ,1,1057,2.0,3.0
+No Choice vs. Choice,PSAWHF4,0,595,1.0,3.0
+No Choice vs. Choice,PSAWHF4,1,553,2.0,3.0
+No Feedback vs. Common Wrong Answer Feedback,PSAGF4,0,909,0.0,4.0
+No Feedback vs. Common Wrong Answer Feedback,PSAGF4,1,849,0.0,3.0
+No Feedback vs. Common Wrong Answer Feedback,PSAHQV,0,2633,0.0,3.0
+No Feedback vs. Common Wrong Answer Feedback,PSAHQV,1,2655,0.0,3.0
+Non-Adaptive vs. Adaptive,PSAR9Y9,0,639,0.0,3.0
+Non-Adaptive vs. Adaptive,PSAR9Y9,1,632,3.2974683544303796,2.0
+Non-Adaptive vs. Adaptive,PSASDZY,0,268,0.0,3.0
+Non-Adaptive vs. Adaptive,PSASDZY,1,221,2.927601809954751,3.0
+Non-Adaptive vs. Adaptive,PSAUKPM,0,172,0.0,6.0
+Non-Adaptive vs. Adaptive,PSAUKPM,1,196,0.5357142857142857,10.0
+Non-Motivational vs. Motivational,PSAH9CV,0,89,0.0,13.0
+Non-Motivational vs. Motivational,PSAH9CV,1,101,0.0,13.0
+Non-Motivational vs. Motivational,PSAJDQG,0,7,0.0,15.0
+Non-Motivational vs. Motivational,PSAJDQG,1,8,0.0,11.0
+Non-Motivational vs. Motivational,PSAJJXN,0,17,0.0,5.0
+Non-Motivational vs. Motivational,PSAJJXN,1,16,0.0,4.0
+Non-Motivational vs. Motivational,PSAKUSU,0,308,5.0,3.0
+Non-Motivational vs. Motivational,PSAKUSU,1,682,5.0,3.0
+Non-Motivational vs. Motivational,PSAV89B,0,570,0.0,4.0
+Non-Motivational vs. Motivational,PSAV89B,1,1152,0.0,4.0
+Non-Motivational vs. Motivational,PSAWU6Z,0,341,0.0,4.0
+Non-Motivational vs. Motivational,PSAWU6Z,1,615,0.0,6.0
+Scaffolding vs. Video Scaffolding,PSATNB2,0,348,1.0,5.0
+Scaffolding vs. Video Scaffolding,PSATNB2,1,361,1.0,4.0
+Scaffolding vs. Video Scaffolding,PSAU7GZ,0,44,1.4772727272727273,3.0
+Scaffolding vs. Video Scaffolding,PSAU7GZ,1,27,1.4814814814814814,7.0
+Scaffolding vs. Video Scaffolding,PSAU88D,0,160,1.575,3.0
+Scaffolding vs. Video Scaffolding,PSAU88D,1,138,1.7318840579710144,3.0
+Text vs. Video,PSATNB2,0,348,1.0,5.0
+Text vs. Video,PSATNB2,1,361,1.0,4.0
+Text vs. Video,PSATZEJ,0,521,1.0,3.0
+Text vs. Video,PSATZEJ,1,535,1.0,3.0
+Text vs. Video,PSAU7GZ,0,44,1.4772727272727273,3.0
+Text vs. Video,PSAU7GZ,1,27,1.4814814814814814,7.0
+Text vs. Video,PSAU88D,0,160,1.575,3.0
+Text vs. Video,PSAU88D,1,138,1.7318840579710144,3.0
+Text vs. Video,PSAUK57,0,181,1.0,6.0
+Text vs. Video,PSAUK57,1,177,1.0,6.0
+Video or Text_No_Choice vs. Video or Text_Choice,PSATZEJ,0,1056,1.0,3.0
+Video or Text_No_Choice vs. Video or Text_Choice,PSATZEJ,1,1057,2.0,3.0
+Video or Text_No_Choice vs. Video or Text_Choice,PSAWHF4,0,595,1.0,3.0
+Video or Text_No_Choice vs. Video or Text_Choice,PSAWHF4,1,553,2.0,3.0
