@@ -42,6 +42,7 @@ Also needs scipy and statsmodels, and matplotlib for the figures. The results we
 | posttest_dan_gambar2.py | Repeated students in the posttest experiments (4.5), intervals in Figure 2 |
 | jawaban_pertama_dan_bobot.py | Early stopping by type of first response (4.3), censoring weights with earlier completion (Table B3), video vs text by stage (4.3), text score above 1 (Table 3), audit by outcome (4.1) |
 | uraian_kemampuan_awal.py | Split of the effect within thirds of prior knowledge (4.3, Table B2), allocation and weight of each pooled experiment (Table A5), problems outside the condition in adaptive assignments (4.2) |
+| rekonstruksi_dan_mekanisme.py | Reconstruction error of the released score (4.1), early stopping and the difference between rules in each experiment of both corpora (4.6; also needs ThisOne.csv), simulation in which support lowers stopping (4.4) |
 
 `results` holds the output files, which contain group-level numbers only. The simulated students are not stored, because the scripts generate them again from fixed seeds.
 
