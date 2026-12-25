@@ -28,6 +28,7 @@ Also needs scipy and statsmodels, and matplotlib for the figures. The results we
 | galat_kelas_dan_keseimbangan.py | Table 2, completion in Table 8, class-level intervals for censoring |
 | beda_antaraturan.py | Tables 7 and B1, leave-one-out results, early stopping |
 | uji_asumsi_survival.py | Tables 8 and B3 |
+| odds_ke_hazard.py | Note of Table B4 |
 | dekomposisi_dan_posttest.py | Split of the effect (4.3, Table 9), Tables 10 and D1 |
 | simulasi_aturan_skor.py | Figure 3 |
 | simulasi_kepekaan.py | Table C2, extra leaving by first answer (4.4) |
