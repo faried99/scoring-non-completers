@@ -74,7 +74,7 @@ for k in P15:
     dd = q["Released score"] - q["Mastery within 10"]
     rows.append((k, "Released minus mastery within 10", len(q), q.experiment_id.nunique(), *ols(q, dd), *ols(q, dd, True)))
     rows.append((k, "Early stopping, points", len(q), q.experiment_id.nunique(), *ols(q, 100. * ((q.done == 0) & (q.x < 3))), *ols(q, 100. * ((q.done == 0) & (q.x < 3)), True)))
-    rows.append((k, "Censoring", len(q), q.experiment_id.nunique(), *cox(q, "x", "done", 500), *[np.nan] * 4))
+    rows.append((k, "Censoring", len(q), q.experiment_id.nunique(), *cox(q, "x", "done", 2000), *[np.nan] * 4))
 H = pd.DataFrame(rows, columns="perbandingan aturan n eksperimen efek bawah atas p int int_bawah int_atas p_int".split())
 bh = lambda v: multipletests(v, method="fdr_bh")[1]
 H["q15"] = H.groupby("aturan").p.transform(bh); H.loc[H.aturan != "Censoring", "qint15"] = H[H.aturan != "Censoring"].groupby("aturan").p_int.transform(bh)
@@ -94,8 +94,8 @@ for k, q in Q.items():
         add(c, "menit per soal (log)", ols(q, np.log(q.wt / q.x)), w / q.x)
         for m in (2, 5, 10): add(c, f"berhenti sebelum {m} menit, poin", ols(q, 100. * (q.stop.eq(1) & (w < m))), 100. * (q.stop.eq(1) & (w < m)))
         for m in (10, 20, 30): add(c, f"tuntas dalam {m} menit, poin", ols(q, 100. * (q.done.eq(1) & (w <= m))))
-        add(c, "bahaya berhenti per menit", cox(q, "wt", "stop", 300)); add(c, "bahaya tuntas per menit", cox(q, "wt", "done", 300))
-    add(0, "bahaya berhenti per soal", cox(q, "x", "stop", 300))
+        add(c, "bahaya berhenti per menit", cox(q, "wt", "stop", 2000)); add(c, "bahaya tuntas per menit", cox(q, "wt", "done", 2000))
+    add(0, "bahaya berhenti per soal", cox(q, "x", "stop", 2000))
 W = pd.DataFrame(rows, columns="perbandingan batas_jeda ukuran median0 median1 efek bawah atas p".split())
 W.to_csv(out / "berhenti_menurut_waktu.csv", index=False)
 q = Q["Pooled"]; e = q[(q.done == 0) & (q.x < 3)]
