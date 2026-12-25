@@ -51,8 +51,12 @@ v = d[d.independent_measure_pair.str.startswith("Answer Only vs")].sort_values("
 v["dini"] = ((v.done == 0) & (v.x < 3)).astype(int)
 L = pd.concat([member(e, "plogs.csv") for e in v.experiment_id.unique()])
 L = L[L.scaffold_id.isna() & L.problem_condition.str.contains("Control|Treatment")].sort_values("assistments_reference_problem_log_id")
-f = L.drop_duplicates(KEY)[KEY + ["correct"]]
-f["awal"] = f.correct.map(lambda z: None if pd.isna(z) else ("benar" if str(z) == "True" else "salah"))
+f = L.drop_duplicates(KEY)[KEY + ["problem_id"]]
+JENIS = {"correct_response": "benar", "wrong_response": "salah", "answer_requested": "bantuan",
+         "hint_requested": "bantuan", "scaffolding_requested": "bantuan"}
+S = pd.concat([member(e, "slogs.csv") for e in v.experiment_id.unique()]).sort_values("assistments_reference_action_log_id")
+f = S[S.action.isin(JENIS)].merge(f, on=KEY + ["problem_id"]).drop_duplicates(KEY)
+f["awal"] = f.action.map(JENIS)
 v = v.merge(f[KEY + ["awal"]], on=KEY, how="left")
 v["sepertiga"] = pd.qcut(v.student_prior_average_correctness, 3, labels=["rendah", "tengah", "tinggi"]).astype(object)
 rows = []

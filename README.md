@@ -28,7 +28,7 @@ Also needs scipy and statsmodels, and matplotlib for the figures. The results we
 | galat_kelas_dan_keseimbangan.py | Table 2, completion in Table 8, class-level intervals for censoring |
 | beda_antaraturan.py | Tables 7 and B1, leave-one-out results, early stopping |
 | uji_asumsi_survival.py | Tables 8 and B3 |
-| dekomposisi_dan_posttest.py | Split of the effect and first answer (4.3, Table 9), Tables 10 and D1 |
+| dekomposisi_dan_posttest.py | Split of the effect (4.3, Table 9), Tables 10 and D1 |
 | simulasi_aturan_skor.py | Figure 3 |
 | simulasi_kepekaan.py | Table C2, extra leaving by first answer (4.4) |
 | kepekaan_batas_dan_eksperimen.py | Split under other limits and share of finishers (4.3), differences between experiments (4.2), estimates for each pooled experiment (Table A5), mastery and persistence (4.2) |
@@ -40,6 +40,7 @@ Also needs scipy and statsmodels, and matplotlib for the figures. The results we
 | pemeriksaan_tambahan.py | Repeated students and class sizes (3.4, 4.2, Appendix B.1), pooled intervals in Table 5, interval for the 61% (printed), Lee bounds (Table D1), formula (3) with an unrecorded trait or leaving after wrong answers (4.4, Appendix C.2) |
 | tuntas_dan_cox.py, cox_gabungan_5000.py | Completion against runs of correct answers in the logs (3.1, 4.2), Cox errors with repeated students (4.2) |
 | posttest_dan_gambar2.py | Repeated students in the posttest experiments (4.5), intervals in Figure 2 |
+| jawaban_pertama_dan_bobot.py | Early stopping by type of first response (4.3), censoring weights with earlier completion (Table B3), video vs text by stage (4.3), text score above 1 (Table 3), audit by outcome (4.1) |
 | uraian_kemampuan_awal.py | Split of the effect within thirds of prior knowledge (4.3, Table B2), allocation and weight of each pooled experiment (Table A5), problems outside the condition in adaptive assignments (4.2) |
 
 `results` holds the output files, which contain group-level numbers only. The simulated students are not stored, because the scripts generate them again from fixed seeds.
@@ -53,6 +54,7 @@ Download `ThisOne.csv` from https://sites.google.com/site/las2016data/data/thiso
 | uji_ulang_selent.py ThisOne.csv out --unblind | Table 11, Tables D2 and D3, nine rules in each experiment |
 | daya_uji.py ThisOne.csv out.csv | Power (3.7) |
 | eksploratif_rata_rata.py ThisOne.csv out.csv | Exploratory test of the mean, written after the results |
+| empat_eksperimen.py ThisOne.csv out.csv | Smallest problem count and problems seen by finishers in each experiment (3.7, 4.6), written after the results |
 
 The output is in `results_2016`.
 

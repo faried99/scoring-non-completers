@@ -72,7 +72,7 @@ pd.DataFrame(rows, columns=["perbandingan", "aturan", "bagian", "nilai", "bawah"
 print(pd.DataFrame(rows).round(3).head(18).to_string())
 sg = d.drop_duplicates(KEY).groupby("g").rel.agg(["size", "mean"]); print(sg)
 
-# 2. Jawaban pertama pada soal pertama, sebelum bantuan terlihat
+# 2. Jawaban pertama pada soal pertama; jawaban_pertama_dan_bobot.py memisahkan jawaban salah dari permintaan bantuan
 L = pd.concat([member(e, "plogs.csv") for e in pool.experiment_id.unique()])
 # Soal pembuka (problem_condition Unknown) bukan bagian eksperimen
 L = L[L.scaffold_id.isna() & L.problem_condition.str.contains("Control|Treatment")].sort_values("assistments_reference_problem_log_id")

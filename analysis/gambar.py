@@ -58,13 +58,12 @@ G = pd.read_csv(src / "gambar2_interval_kelas.csv")
 fig, ax = plt.subplots(1, 2, figsize=(6.3, 2.6), sharey=True)
 fig.subplots_adjust(left=.09, right=.99, top=.92, bottom=.2, wspace=.08)
 for c, n, col, m, ls in ((0, "Answer only", "#4B4B4B", "o", "-"), (1, "Any support", "#0F766E", "D", "--")):
-    for a, (p, u) in zip(ax, (("awal", ("benar", "salah")), ("sepertiga", ("rendah", "tengah", "tinggi")))):
+    for a, (p, u) in zip(ax, (("awal", ("benar", "salah", "bantuan")), ("sepertiga", ("rendah", "tengah", "tinggi")))):
         g = G[(G.panel == p) & (G.kondisi == c)].set_index("kelompok").loc[list(u)]
         a.errorbar(np.arange(len(u)) + (c - .5) * .12, g.persen, yerr=[g.persen - g.bawah, g.atas - g.persen],
                    fmt=m, ls=ls, color=col, ms=4.5, lw=1.2, label=n)
-ax[0].set_xticks([0, 1], ["Correct", "Wrong, or asked for help"])
-ax[0].set_xlabel("First answer in the experiment")
-ax[0].set_xlim(-.4, 1.4)
+ax[0].set_xticks(range(3), ["Correct", "Wrong", "Asked for help"])
+ax[0].set_xlabel("First response in the experiment")
 ax[1].set_xticks(range(3), ["Lowest", "Middle", "Highest"])
 ax[1].set_xlabel("Third of prior knowledge")
 ax[0].set_ylabel("Left before third problem (%)")
