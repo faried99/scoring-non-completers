@@ -37,8 +37,10 @@ Also needs scipy and statsmodels, and matplotlib for the figures. The results we
 | simulasi_kelas.py | Simulation with students in classes, formula (3) in single data sets (4.4, Tables C3 and C4) |
 | selisih_cox_heterogenitas.py | All 42 differences (Table A3), competing risks and the 389 students (4.3, Table B4), I² and prediction interval (4.2), missing prior knowledge (Appendix B.1) |
 | waktu_dan_semua_perbandingan.py | Nine rules for all 15 comparisons (4.2, Table A4) and stopping by active time (4.3, Table B5); takes about 10 minutes with 4 processes |
+| pemeriksaan_lanjutan.py | Constants of the released score and audit with errors clustered by class (4.1), Benjamini-Yekutieli correction (4.2), logistic models (3.4), problems outside both conditions in adaptive assignments (4.2), shortened gaps (4.3), direction of the difference in reaching the posttest (4.5, Table D1) |
+| simulasi_kemiringan.py | Simulation with the slope of early stopping and the leaving at problem 10 of the real data (4.4, 5.1, Appendix C.2) |
 | gambar.py | Draws Figures 1 to 4 from the files in `results`; needs no student data |
-| pemeriksaan_tambahan.py | Repeated students and class sizes (3.4, 4.2, Appendix B.1), pooled intervals in Table 5, interval for the 61% (printed), Lee bounds (Table D1), formula (3) with an unrecorded trait or leaving after wrong answers (4.4, Appendix C.2) |
+| pemeriksaan_tambahan.py | Repeated students and class sizes (3.4, 4.2, Appendix B.1), pooled intervals in Table 5, interval for the 61% (printed), Lee bounds (Tables 10 and D1), formula (3) with an unrecorded trait or leaving after wrong answers (4.4, Appendix C.2) |
 | tuntas_dan_cox.py, cox_gabungan_5000.py | Completion against runs of correct answers in the logs (3.1, 4.2), Cox errors with repeated students (4.2) |
 | posttest_dan_gambar2.py | Repeated students in the posttest experiments (4.5), intervals in Figure 2 |
 | jawaban_pertama_dan_bobot.py | Early stopping by type of first response (4.3), censoring weights with earlier completion (Table B3), video vs text by stage (4.3), text score above 1 (Table 3), audit by outcome (4.1) |
